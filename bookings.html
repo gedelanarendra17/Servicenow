@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Bookings – Service</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ───────────────── NAVBAR ───────────────── -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="service.html" class="logo">
+        <svg width="100" height="32" viewBox="0 0 100 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="0" y="24" font-family="Inter,sans-serif" font-size="22" font-weight="700" fill="#f15b2b">Service</text>
+        </svg>
+      </a>
+
+      <div class="nav-location" title="Location">
+        <span class="location-icon">📍</span>
+        <span class="location-text" id="locationText">Mumbai</span>
+        <span class="chevron">▾</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="service.html">Home</a>
+        <a href="#">Become a Professional</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn-login" id="openAuthBtn" onclick="openAuthFromBookings()">Login / Sign up</button>
+        <div class="profile-menu" id="profileMenu" style="display:none">
+          <div class="profile-avatar" id="profileAvatar" onclick="toggleProfileDropdown()">U</div>
+          <div class="profile-dropdown" id="profileDropdown" style="display:none">
+            <div class="profile-info">
+              <div class="profile-avatar-lg" id="profileAvatarLg">U</div>
+              <div>
+                <div class="profile-name" id="profileName">User</div>
+                <div class="profile-email" id="profileEmail">user@email.com</div>
+              </div>
+            </div>
+            <hr class="dropdown-divider"/>
+            <a href="bookings.html" class="dropdown-item" style="color:var(--orange);font-weight:600">📦 My Bookings</a>
+            <a href="#" class="dropdown-item">❤️ Saved Services</a>
+            <a href="#" class="dropdown-item">📍 My Addresses</a>
+            <a href="#" class="dropdown-item">💳 Payments</a>
+            <a href="#" class="dropdown-item">⚙️ Account Settings</a>
+            <hr class="dropdown-divider"/>
+            <a href="#" class="dropdown-item logout" onclick="logoutFromBookings()">🚪 Logout</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ───────────────── BOOKINGS PAGE ───────────────── -->
+  <main class="section bookings-page">
+    <div class="container">
+      <h1>My Bookings</h1>
+      <p class="page-sub">All your service appointments in one place</p>
+      <div id="bookingsList"></div>
+    </div>
+  </main>
+
+  <!-- ───────────────── FOOTER ───────────────── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <svg width="100" height="32" viewBox="0 0 100 32" fill="none">
+            <text x="0" y="24" font-family="Inter,sans-serif" font-size="22" font-weight="700" fill="#f15b2b">Service</text>
+          </svg>
+          <p>Home services at your doorstep. Trusted by 12M+ customers globally.</p>
+          <div class="social-links">
+            <a href="#">📘</a><a href="#">📸</a><a href="#">🐦</a><a href="#">▶️</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#">About us</a>
+          <a href="#">Terms &amp; conditions</a>
+          <a href="#">Privacy policy</a>
+          <a href="#">Careers</a>
+        </div>
+        <div class="footer-col">
+          <h4>For customers</h4>
+          <a href="#">UC reviews</a>
+          <a href="#">Contact us</a>
+        </div>
+        <div class="footer-col">
+          <h4>For professionals</h4>
+          <a href="#">Register as a professional</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© Copyright 2026 Urban Company Limited. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── Load and render bookings ──
+    function getBookings() {
+      try { return JSON.parse(localStorage.getItem('serviceBookings')) || []; }
+      catch { return []; }
+    }
+
+    function statusClass(status) {
+      if (status === 'Confirmed') return 'status-confirmed';
+      if (status === 'Completed') return 'status-completed';
+      if (status === 'Cancelled') return 'status-cancelled';
+      return 'status-confirmed';
+    }
+
+    function formatDate(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function renderBookings() {
+      const bookings = getBookings();
+      const container = document.getElementById('bookingsList');
+      if (!bookings.length) {
+        container.innerHTML = `
+          <div class="bookings-empty">
+            <div class="empty-icon">📋</div>
+            <h3>No bookings yet</h3>
+            <p>You haven't booked any services. Start exploring!</p>
+            <a href="service.html">Browse Services</a>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = bookings.map(b => {
+        const serviceNames = (b.services || []).map(s => s.name).join(', ');
+        return `
+        <div class="booking-card">
+          <div class="booking-card-header">
+            <div>
+              <div class="booking-card-id">${b.id}</div>
+            </div>
+            <span class="booking-status ${statusClass(b.status)}">${b.status}</span>
+          </div>
+          <div class="booking-card-services">${serviceNames}</div>
+          <div class="booking-card-meta">
+            <div class="booking-meta-item">📅 <span>${b.dateLabel || b.date || ''}</span></div>
+            <div class="booking-meta-item">🕐 <span>${b.time || ''}</span></div>
+            ${b.createdAt ? `<div class="booking-meta-item">🗓️ <span>Booked on ${formatDate(b.createdAt)}</span></div>` : ''}
+          </div>
+          <div class="booking-card-footer">
+            <div>
+              <div class="booking-amount">₹${(b.total || 0).toLocaleString('en-IN')}</div>
+              <div class="booking-address">📍 ${b.address || ''}</div>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    // ── Navbar profile (reuse persisted user if any) ──
+    function openAuthFromBookings() {
+      window.location.href = 'service.html';
+    }
+
+    function logoutFromBookings() {
+      document.getElementById('openAuthBtn').style.display = 'block';
+      document.getElementById('profileMenu').style.display = 'none';
+      document.getElementById('profileDropdown').style.display = 'none';
+    }
+
+    function toggleProfileDropdown() {
+      const dd = document.getElementById('profileDropdown');
+      dd.style.display = dd.style.display === 'none' ? 'block' : 'none';
+    }
+
+    document.addEventListener('click', (e) => {
+      const menu = document.getElementById('profileMenu');
+      if (menu && !menu.contains(e.target)) {
+        document.getElementById('profileDropdown').style.display = 'none';
+      }
+    });
+
+    // ── Sticky nav shadow ──
+    window.addEventListener('scroll', () => {
+      const navbar = document.querySelector('.navbar');
+      navbar.style.boxShadow = window.scrollY > 10
+        ? '0 2px 16px rgba(0,0,0,.12)'
+        : '0 1px 8px rgba(0,0,0,.06)';
+    });
+
+    renderBookings();
+  </script>
+</body>
+</html>

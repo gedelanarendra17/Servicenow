@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Service – Home services at your doorstep</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ───────────────── NAVBAR ───────────────── -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <svg width="100" height="32" viewBox="0 0 100 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="0" y="24" font-family="Inter,sans-serif" font-size="22" font-weight="700" fill="#f15b2b">Service</text>
+        </svg>
+      </a>
+
+      <div class="nav-location" id="locationBtn" onclick="requestLocation()" title="Click to detect your location">
+        <span class="location-icon">📍</span>
+        <span class="location-text" id="locationText">Mumbai</span>
+        <span class="location-loader" id="locationLoader" style="display:none">⏳</span>
+        <span class="chevron">▾</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Become a Professional</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn-login" id="openAuthBtn" onclick="openAuth()">Login / Sign up</button>
+        <!-- Profile dropdown (shown after login) -->
+        <div class="profile-menu" id="profileMenu" style="display:none">
+          <div class="profile-avatar" id="profileAvatar" onclick="toggleProfileDropdown()">U</div>
+          <div class="profile-dropdown" id="profileDropdown" style="display:none">
+            <div class="profile-info">
+              <div class="profile-avatar-lg" id="profileAvatarLg">U</div>
+              <div>
+                <div class="profile-name" id="profileName">User</div>
+                <div class="profile-email" id="profileEmail">user@email.com</div>
+              </div>
+            </div>
+            <hr class="dropdown-divider"/>
+            <a href="bookings.html" class="dropdown-item">📦 My Bookings</a>
+            <a href="#" class="dropdown-item">❤️ Saved Services</a>
+            <a href="#" class="dropdown-item">📍 My Addresses</a>
+            <a href="#" class="dropdown-item">💳 Payments</a>
+            <a href="#" class="dropdown-item">⚙️ Account Settings</a>
+            <hr class="dropdown-divider"/>
+            <a href="#" class="dropdown-item logout" onclick="logout()">🚪 Logout</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ───────────────── HERO ───────────────── -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>Home services at<br/>your doorstep</h1>
+      <p class="hero-sub">Trusted professionals for every need — beauty, cleaning, repair &amp; more</p>
+
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Search for services (e.g. AC Repair, Haircut)" />
+        <button>Search</button>
+      </div>
+
+      <!-- Trust badges -->
+      <div class="trust-badges">
+        <div class="badge">
+          <img src="https://www.urbancompany.com/img/images/growth/home-screen/1693570188661-dba2e7.jpeg?quality=90&format=auto&width=48&dpr=2" alt="Rating" onerror="this.src='https://placehold.co/48x48/f15b2b/white?text=⭐'" />
+          <div>
+            <strong>4.8</strong>
+            <span>Service Rating*</span>
+          </div>
+        </div>
+        <div class="badge">
+          <img src="https://www.urbancompany.com/img/images/growth/home-screen/1693491890812-e86755.jpeg?quality=90&format=auto&width=48&dpr=2" alt="Customers" onerror="this.src='https://placehold.co/48x48/f15b2b/white?text=👥'" />
+          <div>
+            <strong>12M+</strong>
+            <span>Customers Globally*</span>
+          </div>
+        </div>
+        <div class="badge">
+          <img src="https://www.urbancompany.com/img/images/growth/home-screen/1696852847761-574450.jpeg?quality=90&format=auto&dpr=2" alt="Verified" onerror="this.src='https://placehold.co/48x48/f15b2b/white?text=✅'" />
+          <div>
+            <strong>Verified</strong>
+            <span>Professionals</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────── MAIN CATEGORIES ───────────────── -->
+  <section class="section categories-section">
+    <div class="container">
+      <div class="categories-grid">
+        <a href="#" class="cat-item">
+          <div class="cat-icon">
+            <img src="https://www.urbancompany.com/img/images/supply/customer-app-supply/1776842802447-3921f0.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=64&dpr=2" alt="InstaHelp" onerror="this.style.background='#f15b2b'"/>
+          </div>
+          <span>InstaHelp</span>
+        </a>
+        <a href="#" class="cat-item">
+          <div class="cat-icon">
+            <img src="https://www.urbancompany.com/img/images/supply/customer-app-supply/1776864104814-d94bcd.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=64&dpr=2" alt="Women's Salon" onerror="this.style.background='#e91e8c'"/>
+          </div>
+          <span>Women's Salon &amp; Spa</span>
+        </a>
+        <a href="#" class="cat-item">
+          <div class="cat-icon">
+            <img src="https://www.urbancompany.com/img/images/supply/customer-app-supply/1776864102419-94b3a4.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=64&dpr=2" alt="Men's Salon" onerror="this.style.background='#2196f3'"/>
+          </div>
+          <span>Men's Salon &amp; Massage</span>
+        </a>
+        <a href="#" class="cat-item">
+          <div class="cat-icon">
+            <img src="https://www.urbancompany.com/img/images/supply/customer-app-supply/1776680858017-a7f73e.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=64&dpr=2" alt="Cleaning" onerror="this.style.background='#4caf50'"/>
+          </div>
+          <span>Cleaning &amp; Pest Control</span>
+        </a>
+        <a href="#" class="cat-item">
+          <div class="cat-icon">
+            <img src="https://www.urbancompany.com/img/images/supply/customer-app-supply/1776680845009-30731e.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=64&dpr=2" alt="Painting" onerror="this.style.background='#ff9800'"/>
+          </div>
+          <span>Painting &amp; Water-proofing</span>
+        </a>
+        <a href="#" class="cat-item">
+          <div class="cat-icon">
+            <img src="https://www.urbancompany.com/img/images/supply/customer-app-supply/1776681456871-fda86e.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=64&dpr=2" alt="AC Repair" onerror="this.style.background='#00bcd4'"/>
+          </div>
+          <span>AC &amp; Appliance Repair</span>
+        </a>
+        <a href="#" class="cat-item">
+          <div class="cat-icon">
+            <img src="https://www.urbancompany.com/img/images/supply/customer-app-supply/1776681793944-cb7021.jpeg?bucket=urbanclap-prod&quality=90&format=auto&width=64&dpr=2" alt="Electrician" onerror="this.style.background='#9c27b0'"/>
+          </div>
+          <span>Electrician, Plumber &amp; Carpenter</span>
+        </a>
+        <a href="#" class="cat-item">
+          <div class="cat-icon smart-icon">🏠</div>
+          <span>Native Smart Products</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────── SPOTLIGHT BANNERS ───────────────── -->
+  <section class="section spotlight-section">
+    <div class="container">
+      <h2 class="section-title">In the spotlight</h2>
+      <div class="banner-carousel">
+        <div class="banner-card" style="background:linear-gradient(135deg,#f15b2b,#ff8c5a)">
+          <div class="banner-content">
+            <h3>Salon Luxe</h3>
+            <p>Premium at-home salon experience</p>
+            <a href="#" class="btn-book">Book Now</a>
+          </div>
+          <div class="banner-emoji">💆‍♀️</div>
+        </div>
+        <div class="banner-card" style="background:linear-gradient(135deg,#2196f3,#64b5f6)">
+          <div class="banner-content">
+            <h3>AC Service</h3>
+            <p>Foam-jet deep clean from ₹599</p>
+            <a href="#" class="btn-book">Book Now</a>
+          </div>
+          <div class="banner-emoji">❄️</div>
+        </div>
+        <div class="banner-card" style="background:linear-gradient(135deg,#4caf50,#81c784)">
+          <div class="banner-content">
+            <h3>Bathroom Cleaning</h3>
+            <p>Intense deep clean from ₹918</p>
+            <a href="#" class="btn-book">Book Now</a>
+          </div>
+          <div class="banner-emoji">🚿</div>
+        </div>
+        <div class="banner-card" style="background:linear-gradient(135deg,#9c27b0,#ce93d8)">
+          <div class="banner-content">
+            <h3>Cockroach Control</h3>
+            <p>Effective pest control treatment</p>
+            <a href="#" class="btn-book">Book Now</a>
+          </div>
+          <div class="banner-emoji">🐛</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────── NEW & NOTEWORTHY ───────────────── -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">New and noteworthy</h2>
+      <div class="horizontal-scroll">
+        <a href="#" class="noteworthy-card">
+          <div class="nw-img" style="background:#e8f5e9">🪵</div>
+          <span>Wall Panels by Revamp</span>
+        </a>
+        <a href="#" class="noteworthy-card">
+          <div class="nw-img" style="background:#e3f2fd">💧</div>
+          <span>Native Water Purifier</span>
+        </a>
+        <a href="#" class="noteworthy-card">
+          <div class="nw-img" style="background:#f3e5f5">🔐</div>
+          <span>Native Smart Locks</span>
+        </a>
+        <a href="#" class="noteworthy-card">
+          <div class="nw-img" style="background:#fff3e0">💻</div>
+          <span>Laptop Repair</span>
+        </a>
+        <a href="#" class="noteworthy-card">
+          <div class="nw-img" style="background:#fce4ec">🧖</div>
+          <span>Spa Ayurveda</span>
+        </a>
+        <a href="#" class="noteworthy-card">
+          <div class="nw-img" style="background:#f1f8e9">💇‍♀️</div>
+          <span>Hair Studio for Women</span>
+        </a>
+        <a href="#" class="noteworthy-card">
+          <div class="nw-img" style="background:#e0f7fa">❄️</div>
+          <span>AC Service</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────── MOST BOOKED ───────────────── -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Most booked services</h2>
+        <a href="#" class="see-all">See all</a>
+      </div>
+      <div class="services-grid" id="most-booked">
+        <!-- JS will populate these -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────── CLEANING ESSENTIALS ───────────────── -->
+  <section class="section alt-bg">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Cleaning Essentials</h2>
+          <p class="section-sub">Monthly cleaning essential services</p>
+        </div>
+        <a href="#" class="see-all">See all</a>
+      </div>
+      <div class="services-grid" id="cleaning"></div>
+    </div>
+  </section>
+
+  <!-- ───────────────── APPLIANCE REPAIR ───────────────── -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Appliance repair &amp; service</h2>
+        <a href="#" class="see-all">See all</a>
+      </div>
+      <div class="services-grid" id="appliance"></div>
+    </div>
+  </section>
+
+  <!-- ───────────────── HOME REPAIR ───────────────── -->
+  <section class="section alt-bg">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Home repair &amp; installation</h2>
+        <a href="#" class="see-all">See all</a>
+      </div>
+      <div class="services-grid" id="home-repair"></div>
+    </div>
+  </section>
+
+  <!-- ───────────────── MASSAGE FOR MEN ───────────────── -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Massage for Men</h2>
+        <a href="#" class="see-all">See all</a>
+      </div>
+      <div class="services-grid" id="massage"></div>
+    </div>
+  </section>
+
+  <!-- ───────────────── SALON FOR MEN ───────────────── -->
+  <section class="section alt-bg">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Salon for men</h2>
+          <p class="section-sub">Grooming essentials</p>
+        </div>
+        <a href="#" class="see-all">See all</a>
+      </div>
+      <div class="services-grid" id="salon-men"></div>
+    </div>
+  </section>
+
+  <!-- ───────────────── APP DOWNLOAD ───────────────── -->
+  <section class="app-section">
+    <div class="container">
+      <div class="app-inner">
+        <div class="app-text">
+          <h2>Experience the app</h2>
+          <p>Download the Service app and get services at your fingertips</p>
+          <div class="app-buttons">
+            <a href="#" class="app-btn">
+              <span>🍎</span>
+              <div><small>Download on the</small><strong>App Store</strong></div>
+            </a>
+            <a href="#" class="app-btn">
+              <span>▶</span>
+              <div><small>Get it on</small><strong>Google Play</strong></div>
+            </a>
+          </div>
+        </div>
+        <div class="app-emoji">📱</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────── FOOTER ───────────────── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <svg width="100" height="32" viewBox="0 0 100 32" fill="none">
+            <text x="0" y="24" font-family="Inter,sans-serif" font-size="22" font-weight="700" fill="#f15b2b">Service</text>
+          </svg>
+          <p>Home services at your doorstep. Trusted by 12M+ customers globally.</p>
+          <div class="social-links">
+            <a href="#">📘</a>
+            <a href="#">📸</a>
+            <a href="#">🐦</a>
+            <a href="#">▶️</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#">About us</a>
+          <a href="#">Investor Relations</a>
+          <a href="#">Terms &amp; conditions</a>
+          <a href="#">Privacy policy</a>
+          <a href="#">Anti-discrimination policy</a>
+          <a href="#">Careers</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>For customers</h4>
+          <a href="#">UC reviews</a>
+          <a href="#">Categories near you</a>
+          <a href="#">Contact us</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>For professionals</h4>
+          <a href="#">Register as a professional</a>
+          <div class="store-badges">
+            <a href="#" class="store-btn">🍎 App Store</a>
+            <a href="#" class="store-btn">▶ Google Play</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>* As on December 31, 2024</p>
+        <p>© Copyright 2026 Urban Company Limited (formerly known as UrbanClap Technologies India Limited). All rights reserved. | CIN: L74140DL2014PLC274413</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ───────────────── AUTH MODAL ───────────────── -->
+  <div class="auth-overlay" id="authOverlay" onclick="handleOverlayClick(event)">
+    <div class="auth-modal" id="authModal">
+
+      <button class="auth-close" onclick="closeAuth()">✕</button>
+
+      <!-- Step indicator -->
+      <div class="auth-steps" id="authSteps">
+        <div class="auth-step active" id="step1Dot"></div>
+        <div class="auth-step" id="step2Dot"></div>
+      </div>
+
+      <!-- ── SCREEN 1: Choose method ── -->
+      <div class="auth-screen" id="screenChoose">
+        <div class="auth-logo">🛠️</div>
+        <h2 class="auth-title">Welcome to Service</h2>
+        <p class="auth-sub">Login or create an account</p>
+
+        <!-- Google -->
+        <button class="btn-social google" onclick="loginWithGoogle()">
+          <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          Continue with Google
+        </button>
+
+        <div class="auth-divider"><span>or</span></div>
+
+        <!-- Phone -->
+        <button class="btn-social phone" onclick="showScreen('screenPhone')">
+          📱 Continue with Phone
+        </button>
+
+        <!-- Email -->
+        <button class="btn-social email" onclick="showScreen('screenEmail')">
+          ✉️ Continue with Email
+        </button>
+
+        <p class="auth-terms">By continuing, you agree to our <a href="#">Terms</a> &amp; <a href="#">Privacy Policy</a></p>
+      </div>
+
+      <!-- ── SCREEN 2: Phone OTP ── -->
+      <div class="auth-screen" id="screenPhone" style="display:none">
+        <button class="auth-back" onclick="showScreen('screenChoose')">← Back</button>
+        <div class="auth-logo">📱</div>
+        <h2 class="auth-title">Enter your mobile number</h2>
+        <p class="auth-sub">We'll send you a 6-digit OTP</p>
+
+        <div class="input-group">
+          <div class="phone-prefix">+91</div>
+          <input type="tel" id="phoneInput" class="auth-input phone-field" placeholder="Enter 10-digit number" maxlength="10" oninput="validatePhone()" />
+        </div>
+        <div class="input-error" id="phoneError"></div>
+
+        <button class="btn-auth" id="sendOtpBtn" onclick="sendOTP()" disabled>Send OTP</button>
+      </div>
+
+      <!-- ── SCREEN 3: OTP Verify ── -->
+      <div class="auth-screen" id="screenOTP" style="display:none">
+        <button class="auth-back" onclick="showScreen('screenPhone')">← Back</button>
+        <div class="auth-logo">🔐</div>
+        <h2 class="auth-title">Verify OTP</h2>
+        <p class="auth-sub">Enter the 6-digit code sent to <strong id="otpPhone"></strong></p>
+
+        <div class="otp-boxes" id="otpBoxes">
+          <input class="otp-box" type="text" maxlength="1" oninput="otpInput(this,0)" onkeydown="otpBack(this,event)" />
+          <input class="otp-box" type="text" maxlength="1" oninput="otpInput(this,1)" onkeydown="otpBack(this,event)" />
+          <input class="otp-box" type="text" maxlength="1" oninput="otpInput(this,2)" onkeydown="otpBack(this,event)" />
+          <input class="otp-box" type="text" maxlength="1" oninput="otpInput(this,3)" onkeydown="otpBack(this,event)" />
+          <input class="otp-box" type="text" maxlength="1" oninput="otpInput(this,4)" onkeydown="otpBack(this,event)" />
+          <input class="otp-box" type="text" maxlength="1" oninput="otpInput(this,5)" onkeydown="otpBack(this,event)" />
+        </div>
+        <div class="input-error" id="otpError"></div>
+
+        <button class="btn-auth" id="verifyOtpBtn" onclick="verifyOTP()">Verify &amp; Login</button>
+
+        <div class="otp-resend">
+          <span id="resendTimer">Resend OTP in <strong id="countdown">30</strong>s</span>
+          <button id="resendBtn" style="display:none" onclick="resendOTP()" class="link-btn">Resend OTP</button>
+        </div>
+      </div>
+
+      <!-- ── SCREEN 4: Email Login/Signup ── -->
+      <div class="auth-screen" id="screenEmail" style="display:none">
+        <button class="auth-back" onclick="showScreen('screenChoose')">← Back</button>
+        <div class="auth-logo">✉️</div>
+
+        <div class="tab-row">
+          <button class="tab-btn active" id="tabLogin" onclick="switchTab('login')">Login</button>
+          <button class="tab-btn" id="tabSignup" onclick="switchTab('signup')">Sign Up</button>
+        </div>
+
+        <!-- Login form -->
+        <div id="formLogin">
+          <div class="input-group">
+            <input type="email" id="loginEmail" class="auth-input" placeholder="Email address" oninput="clearErr('emailLoginError')" />
+          </div>
+          <div class="input-group pass-group">
+            <input type="password" id="loginPassword" class="auth-input" placeholder="Password" oninput="clearErr('emailLoginError')" />
+            <button class="toggle-pass" onclick="togglePass('loginPassword', this)">👁</button>
+          </div>
+          <div class="input-error" id="emailLoginError"></div>
+          <div style="text-align:right;margin-bottom:12px">
+            <button class="link-btn" onclick="showScreen('screenForgot')">Forgot password?</button>
+          </div>
+          <button class="btn-auth" onclick="loginWithEmail()">Login</button>
+        </div>
+
+        <!-- Signup form -->
+        <div id="formSignup" style="display:none">
+          <div class="input-group">
+            <input type="text" id="signupName" class="auth-input" placeholder="Full name" oninput="clearErr('emailSignupError')" />
+          </div>
+          <div class="input-group">
+            <input type="email" id="signupEmail" class="auth-input" placeholder="Email address" oninput="clearErr('emailSignupError')" />
+          </div>
+          <div class="input-group pass-group">
+            <input type="password" id="signupPassword" class="auth-input" placeholder="Create password (min 6 chars)" oninput="clearErr('emailSignupError')" />
+            <button class="toggle-pass" onclick="togglePass('signupPassword', this)">👁</button>
+          </div>
+          <div class="input-error" id="emailSignupError"></div>
+          <button class="btn-auth" onclick="signupWithEmail()">Create Account</button>
+        </div>
+      </div>
+
+      <!-- ── SCREEN 5: Forgot Password ── -->
+      <div class="auth-screen" id="screenForgot" style="display:none">
+        <button class="auth-back" onclick="showScreen('screenEmail')">← Back</button>
+        <div class="auth-logo">🔑</div>
+        <h2 class="auth-title">Reset Password</h2>
+        <p class="auth-sub">Enter your email and we'll send a reset link</p>
+        <div class="input-group">
+          <input type="email" id="forgotEmail" class="auth-input" placeholder="Email address" />
+        </div>
+        <div class="input-error" id="forgotError"></div>
+        <button class="btn-auth" onclick="sendResetLink()">Send Reset Link</button>
+      </div>
+
+      <!-- ── SCREEN 6: Success ── -->
+      <div class="auth-screen" id="screenSuccess" style="display:none">
+        <div class="success-anim">✅</div>
+        <h2 class="auth-title">You're logged in!</h2>
+        <p class="auth-sub" id="successMsg">Welcome back!</p>
+        <button class="btn-auth" onclick="closeAuth()">Continue</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ───────────────── CART FLOATING BUTTON ───────────────── -->
+  <button class="cart-fab" onclick="openCart()" aria-label="Open cart">
+    🛒
+    <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+  </button>
+
+  <!-- ───────────────── CART SIDEBAR ───────────────── -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>My Cart</h3>
+      <button class="cart-close-btn" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItemsList">
+      <div class="cart-empty">
+        <div style="font-size:48px;margin-bottom:12px">🛒</div>
+        <p>Your cart is empty</p>
+        <span>Add services to get started</span>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-totals">
+        <div class="cart-total-row">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">₹0</span>
+        </div>
+        <div class="cart-total-row">
+          <span>GST (18%)</span>
+          <span id="cartTax">₹0</span>
+        </div>
+        <div class="cart-total-row total">
+          <span>Total</span>
+          <span id="cartTotal">₹0</span>
+        </div>
+      </div>
+      <button class="btn-checkout" onclick="openBookingModal()">Proceed to Checkout →</button>
+    </div>
+  </aside>
+
+  <!-- ───────────────── BOOKING MODAL ───────────────── -->
+  <div class="booking-overlay" id="bookingOverlay" onclick="handleBookingOverlayClick(event)">
+    <div class="booking-modal" id="bookingModal">
+      <button class="auth-close" onclick="closeBookingModal()">✕</button>
+
+      <!-- Step indicator -->
+      <div class="booking-steps">
+        <div class="bstep-dot active" title="Date"></div>
+        <div class="bstep-dot" title="Time"></div>
+        <div class="bstep-dot" title="Address"></div>
+        <div class="bstep-dot" title="Confirm"></div>
+      </div>
+
+      <!-- ── Step 1: Date ── -->
+      <div id="bStep1">
+        <h2 class="booking-title">Choose a Date</h2>
+        <p class="booking-sub">Select from the next 7 available days</p>
+        <div class="date-pills" id="datePills"></div>
+        <button class="btn-auth" onclick="goToStep2()">Continue →</button>
+      </div>
+
+      <!-- ── Step 2: Time ── -->
+      <div id="bStep2" style="display:none">
+        <button class="auth-back" onclick="showBookingStep(1)">← Back</button>
+        <h2 class="booking-title">Choose a Time</h2>
+        <p class="booking-sub">Pick a convenient time slot</p>
+        <div id="timeSlotsContainer"></div>
+        <button class="btn-auth" onclick="goToStep3()" style="margin-top:20px">Continue →</button>
+      </div>
+
+      <!-- ── Step 3: Address ── -->
+      <div id="bStep3" style="display:none">
+        <button class="auth-back" onclick="showBookingStep(2)">← Back</button>
+        <h2 class="booking-title">Service Address</h2>
+        <p class="booking-sub">Where should the professional come?</p>
+        <div class="addr-form">
+          <div class="input-group"><input type="text"   id="bName"    class="auth-input" placeholder="Full Name *" /></div>
+          <div class="input-group"><input type="tel"    id="bPhone"   class="auth-input" placeholder="Phone Number * (10 digits)" maxlength="10" /></div>
+          <div class="input-group"><input type="text"   id="bAddr1"   class="auth-input" placeholder="Address Line 1 *" /></div>
+          <div class="input-group"><input type="text"   id="bAddr2"   class="auth-input" placeholder="Address Line 2 (optional)" /></div>
+          <div class="addr-row">
+            <div class="input-group"><input type="text" id="bCity"    class="auth-input" placeholder="City *" /></div>
+            <div class="input-group"><input type="text" id="bPincode" class="auth-input" placeholder="Pincode *" maxlength="6" /></div>
+          </div>
+        </div>
+        <button class="btn-auth" onclick="goToStep4()">Review Order →</button>
+      </div>
+
+      <!-- ── Step 4: Order Summary ── -->
+      <div id="bStep4" style="display:none">
+        <button class="auth-back" onclick="showBookingStep(3)">← Back</button>
+        <h2 class="booking-title">Order Summary</h2>
+        <div class="order-summary">
+          <div class="summary-section">
+            <div class="summary-label">Services</div>
+            <div id="summaryServicesList"></div>
+          </div>
+          <div class="summary-section summary-details">
+            <div class="summary-detail-row"><span>📅 Date</span><span id="summaryDate"></span></div>
+            <div class="summary-detail-row"><span>🕐 Time</span><span id="summaryTime"></span></div>
+            <div class="summary-detail-row"><span>📍 Address</span><span id="summaryAddress" class="summary-address"></span></div>
+          </div>
+          <div class="summary-section">
+            <div class="summary-total-row"><span>Subtotal</span><span id="summarySubtotal"></span></div>
+            <div class="summary-total-row"><span>GST (18%)</span><span id="summaryTax"></span></div>
+            <div class="summary-total-row total-final"><span>Total</span><span id="summaryTotal"></span></div>
+          </div>
+        </div>
+        <button class="btn-auth" onclick="confirmBooking()">✅ Confirm Booking</button>
+      </div>
+
+      <!-- ── Step 5: Success ── -->
+      <div id="bStep5" style="display:none">
+        <div class="booking-success">
+          <div class="success-anim">🎉</div>
+          <h2 class="booking-title">Booking Confirmed!</h2>
+          <p class="booking-sub">Your booking ID is</p>
+          <div class="booking-id-badge" id="bookingSuccessId"></div>
+          <p class="booking-success-total">Total paid: <strong id="bookingSuccessTotal"></strong></p>
+          <div class="booking-success-btns">
+            <a href="bookings.html" class="btn-auth" style="display:block;text-align:center;text-decoration:none">View My Bookings</a>
+            <button class="btn-outline-orange" onclick="closeBookingModal()">Continue Shopping</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ───────────────── WELCOME / ONBOARDING GATE ───────────────── -->
+  <div class="welcome-overlay" id="welcomeOverlay">
+    <div class="welcome-modal">
+
+      <!-- Left panel: brand visual -->
+      <div class="welcome-left">
+        <div class="welcome-brand-logo">🛠️</div>
+        <h2>India's most trusted<br/>home services platform</h2>
+        <div class="welcome-features">
+          <div class="wf-item"><span>⭐</span> 4.8 rated professionals</div>
+          <div class="wf-item"><span>✅</span> Background verified</div>
+          <div class="wf-item"><span>🔒</span> Secure &amp; transparent pricing</div>
+          <div class="wf-item"><span>🚀</span> Same-day service available</div>
+        </div>
+      </div>
+
+      <!-- Right panel: form -->
+      <div class="welcome-right">
+        <div class="welcome-form-wrap">
+          <h3 class="welcome-title" id="welcomeTitle">Create your account</h3>
+          <p class="welcome-sub" id="welcomeSub">Enter a few details to get started</p>
+
+          <!-- Tab row -->
+          <div class="welcome-tabs">
+            <button class="wtab active" id="wtabSignup" onclick="switchWelcomeTab('signup')">New User</button>
+            <button class="wtab" id="wtabLogin"  onclick="switchWelcomeTab('login')">Already have account</button>
+          </div>
+
+          <!-- ── SIGNUP FORM ── -->
+          <div id="welcomeSignupForm">
+            <div class="wform-field">
+              <label>Full Name *</label>
+              <input type="text" id="wName" placeholder="e.g. Narendra Kumar" autocomplete="name"
+                     oninput="clearWErr()" />
+            </div>
+            <div class="wform-field">
+              <label>Mobile Number *</label>
+              <div class="wphone-wrap">
+                <span class="wphone-prefix">+91</span>
+                <input type="tel" id="wPhone" placeholder="10-digit number" maxlength="10"
+                       autocomplete="tel" oninput="clearWErr()" />
+              </div>
+            </div>
+            <div class="wform-field">
+              <label>Email Address *</label>
+              <input type="email" id="wEmail" placeholder="you@example.com" autocomplete="email"
+                     oninput="clearWErr()" />
+            </div>
+            <div class="wform-field">
+              <label>City *</label>
+              <select id="wCity" oninput="clearWErr()">
+                <option value="">Select your city</option>
+                <option>Mumbai</option><option>Delhi</option><option>Bangalore</option>
+                <option>Hyderabad</option><option>Chennai</option><option>Pune</option>
+                <option>Kolkata</option><option>Ahmedabad</option><option>Jaipur</option>
+                <option>Surat</option><option>Lucknow</option><option>Nagpur</option>
+                <option>Indore</option><option>Bhopal</option><option>Visakhapatnam</option>
+                <option>Coimbatore</option><option>Other</option>
+              </select>
+            </div>
+            <div class="wform-field">
+              <label>Password *</label>
+              <div class="wpass-wrap">
+                <input type="password" id="wPass" placeholder="Min 6 characters"
+                       autocomplete="new-password" oninput="clearWErr()" />
+                <button class="wtoggle-pass" onclick="toggleWPass()">👁</button>
+              </div>
+            </div>
+            <div class="werror" id="wError"></div>
+            <button class="wbtn-primary" onclick="submitWelcomeSignup()">Get Started →</button>
+          </div>
+
+          <!-- ── LOGIN FORM ── -->
+          <div id="welcomeLoginForm" style="display:none">
+            <div class="wform-field">
+              <label>Email Address *</label>
+              <input type="email" id="wLoginEmail" placeholder="you@example.com"
+                     autocomplete="email" oninput="clearWErr()" />
+            </div>
+            <div class="wform-field">
+              <label>Password *</label>
+              <div class="wpass-wrap">
+                <input type="password" id="wLoginPass" placeholder="Your password"
+                       autocomplete="current-password" oninput="clearWErr()"
+                       onkeydown="if(event.key==='Enter')submitWelcomeLogin()" />
+                <button class="wtoggle-pass" onclick="toggleWLoginPass()">👁</button>
+              </div>
+            </div>
+            <div class="werror" id="wError"></div>
+            <button class="wbtn-primary" onclick="submitWelcomeLogin()">Login →</button>
+          </div>
+
+          <p class="welcome-terms">By continuing you agree to our <a href="#">Terms</a> &amp; <a href="#">Privacy Policy</a></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
